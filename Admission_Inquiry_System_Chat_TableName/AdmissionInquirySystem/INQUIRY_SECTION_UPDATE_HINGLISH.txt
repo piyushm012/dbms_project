@@ -1,0 +1,29 @@
+INQUIRY SECTION UPDATE - HINGLISH
+
+Admin Dashboard > Inquiries me ab 6 options add kiye gaye hain:
+1. Add Inquiry - Student ID, Course ID, Message aur Status save karta hai.
+2. View All Inquiries - MySQL inquiries table ke sabhi records dikhata hai.
+3. Get Inquiry By ID - Inquiry ID se ek record fetch karta hai.
+4. Update Inquiry - Existing record ko Inquiry ID se load karke update karta hai.
+5. Delete Inquiry - Inquiry ID se record delete karta hai.
+6. Exit - Dashboard par wapas le jata hai.
+
+BACKEND CONNECTION
+- Frontend same-origin REST API /api/admin/inquiries use karta hai.
+- Admin session header (X-Admin-Session) existing admin authentication se bheja jata hai.
+- Java backend InquiryDAO aur DBConnection ke through MySQL `admission_db.inquiries` table se connect hota hai.
+- GET /api/admin/inquiries : all records
+- GET /api/admin/inquiries/{id} : one record
+- POST /api/admin/inquiries : add
+- PUT /api/admin/inquiries/{id} : update
+- DELETE /api/admin/inquiries/{id} : delete
+
+RUN
+1. MySQL start karo aur project ka database_setup.sql execute karo (agar schema pehle se bana hua hai to dobara chalana zaroori nahi).
+2. DBConnection.java me configured MySQL username/password apne local MySQL ke hisab se check karo. Default database admission_db hai.
+3. IntelliJ me AdmissionInquirySystem Maven project open karo; Maven reload karke dependencies download hone do.
+4. AdmissionHttpServer.java run karo.
+5. Browser me website open karo, Admin login karo aur Inquiries section par jao.
+
+NOTE
+Is environment me Maven installed nahi tha, isliye Maven package/build yahan execute nahi ho saka. JavaScript syntax check pass hua. Local machine par IntelliJ/Maven se build aur MySQL connection verify karna hoga.

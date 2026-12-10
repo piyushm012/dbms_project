@@ -1,0 +1,95 @@
+ADMISSION INQUIRY SYSTEM - UPDATED PROJECT
+
+IMPORTANT
+This project needs JDK 17+, Maven, MySQL 8+ and a running MySQL service.
+The browser page and API are served by the SAME Java process at http://localhost:8080.
+Do not open index.html directly and do not use Live Server for this combined backend project.
+
+1) DATABASE SETUP
+- Start MySQL.
+- Open MySQL Workbench or command line.
+- Run the complete file: database_setup.sql
+- This creates admission_db and the admin, students, courses, admissions and inquiries tables.
+- The SQL file inserts two starter courses only if the courses table is empty.
+
+2) DATABASE LOGIN SETTINGS
+Open src/main/java/com/admission/util/DBConnection.java.
+Default settings retained from the supplied project:
+  URL: jdbc:mysql://localhost:3306/admission_db
+  USER: root
+  PASSWORD: Piyush@1234
+If your MySQL root password is different, set the environment variable
+ADMISSION_DB_PASSWORD or change the fallback in DBConnection.java.
+Optional environment variables:
+  ADMISSION_DB_URL
+  ADMISSION_DB_USER
+  ADMISSION_DB_PASSWORD
+
+3) OPEN IN INTELLIJ
+- Open the AdmissionInquirySystem folder (the folder containing pom.xml).
+- Wait for Maven dependencies to finish downloading.
+- Set Project SDK to JDK 17 or newer.
+- Run src/main/java/com/admission/admin/AdminPasswordSetup.java ONCE.
+  It creates/resets the development admin account.
+- Then run src/main/java/com/admission/server/AdmissionHttpServer.java.
+- Console should show: ADMISSION INQUIRY SYSTEM STARTED and Server: http://localhost:8080
+
+4) OPEN WEBSITE
+- Visit http://localhost:8080
+- If the server was already running before replacing this project, STOP it first and run
+  AdmissionHttpServer again. Hard refresh the browser with Ctrl+F5.
+
+DEVELOPMENT ADMIN LOGIN
+  Username: piyush_admin
+  Password: Piyush@123
+Change this password before any real/public deployment.
+
+STUDENT REGISTRATION
+- Use the Student tab and register with a valid name, email, 10-digit mobile and password
+  of at least 8 characters.
+- Email must be unique.
+- The account is saved to MySQL and can then be used to sign in.
+
+ADMIN MANAGEMENT
+- Admin login creates a temporary in-memory session token.
+- Manage Students: list, add, edit and delete.
+- Manage Courses: list, add, edit and delete.
+- Admissions and Inquiries: list, add, edit and delete.
+- The admin APIs require the admin session token returned by login.
+
+TROUBLESHOOTING
+- If the page loads but an API says connection failed, confirm that the Java server is still
+  running in IntelliJ and that the URL is exactly http://localhost:8080.
+- If registration reports a database error, confirm MySQL is running, database_setup.sql ran,
+  and DBConnection.java has the correct username/password.
+- If port 8080 is already in use, stop the other Java/Live Server process before starting this app.
+- Passwords are stored using BCrypt. Never store or share real user passwords in plain text.
+
+NOTE
+The Java/MySQL app cannot be tested against your personal MySQL installation from this
+packaging environment. Run the database setup and test the flows on your computer.
+
+STUDENT DASHBOARD UPDATE
+------------------------
+Student login ke baad sidebar mein ye sections milenge:
+1. Courses: active courses dekhein, Apply se admission request bhejein, Inquire se inquiry bhejein.
+2. My Admissions: apni admission requests aur status dekhein.
+3. My Information: profile details update karein.
+4. My Inquiries: apni bheji hui inquiries aur unka status dekhein.
+5. Notifications: Student yahin se Admission Admin ke saath chat kar sakta hai; messages MySQL me save hote hain.
+6. Documents: document upload/download module abhi configured nahi hai.
+
+IMPORTANT: Updated Java source ke saath hi purana server band karke naya AdmissionHttpServer run karein. Browser mein Ctrl+F5 karein aur student account se dobara sign in karein, taaki naya student session token mile.
+
+
+CHAT FEATURE QUICK TEST
+-----------------------
+1) Run database_setup.sql (existing database ho to chat CREATE TABLE block zaroor run karein).
+2) Restart AdmissionHttpServer and sign in again in the browser.
+3) Register/login as a student, open Notifications, send a message.
+4) Sign in as admin, open Chat / Messages, select that student and reply.
+5) Switch back to the student Notifications page; reply should appear after the automatic refresh.
+6) Chat screens use subtle entrance/message animations and respect the device reduced-motion setting.
+
+If the chat page shows an API/database error, verify the MySQL password in DBConnection.java,
+confirm the chat table exists, and make sure the latest Java server process is running.

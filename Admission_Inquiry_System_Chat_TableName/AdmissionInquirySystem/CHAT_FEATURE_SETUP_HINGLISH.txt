@@ -1,0 +1,34 @@
+ADMISSION PORTAL - ADMIN/STUDENT CHAT SETUP (TABLE NAME: chat)
+
+1. MySQL Workbench open karo aur admission_db database select karo.
+2. database_setup.sql ko poora execute karo. Isme chat table ka CREATE TABLE IF NOT EXISTS block bhi add hai. Agar chat table pehle se bani hui hai, to uske columns neeche diye gaye structure se match hone chahiye; IF NOT EXISTS purani table ke columns change nahi karta.
+   Agar existing database ko reset nahi karna chahte, to sirf ye query execute kar sakte ho:
+
+   CREATE TABLE IF NOT EXISTS chat (
+     message_id BIGINT AUTO_INCREMENT PRIMARY KEY,
+     student_id INT NOT NULL,
+     sender_role ENUM('ADMIN','STUDENT') NOT NULL,
+     message_text VARCHAR(2000) NOT NULL,
+     created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+     is_read BOOLEAN NOT NULL DEFAULT FALSE,
+     INDEX idx_chat_student_created (student_id, created_at),
+     INDEX idx_chat_unread (sender_role, is_read),
+     CONSTRAINT fk_chat_student FOREIGN KEY (student_id)
+       REFERENCES students(student_id) ON DELETE CASCADE
+   );
+
+3. Project ko IntelliJ me open karo aur Maven dependencies reload karo.
+4. AdmissionHttpServer ko restart karo. Browser me http://localhost:8080 open karo.
+5. Student login karke Notifications open kare. Yahin Admin ke saath chat/message conversation dikhegi.
+6. Admin login karke sidebar ka Chat / Messages option open kare. Student select karke reply bhej sakta hai.
+
+FEATURE NOTES
+- Messages MySQL chat table me persist hote hain.
+- Backend ke sabhi SQL queries ab chat table use karte hain.
+- Student aur Admin messages lagbhag har 4 second me refresh hote hain (page open hone par).
+- Top-right bell unread count dikhata hai; admin ke liye student messages aur student ke liye admin messages count hote hain.
+- Student Notifications section ab chat inbox ke roop me kaam karta hai.
+- Admin conversation list me sabhi registered students aate hain; admin pehla message bhi bhej sakta hai.
+
+TESTING NOTE
+Java source aur JavaScript changes add kiye gaye hain. Is environment me Maven installed nahi tha, isliye Maven build yahan run nahi ho saka. IntelliJ me Maven Reload/Build karke run karein.
