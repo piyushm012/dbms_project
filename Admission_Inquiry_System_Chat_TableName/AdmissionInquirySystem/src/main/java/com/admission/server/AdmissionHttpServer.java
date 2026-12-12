@@ -44,7 +44,9 @@ import java.util.logging.Logger;
 
 public class AdmissionHttpServer {
 
-    private static final int PORT = 8080;
+    private static final int PORT = Integer.parseInt(
+            System.getenv().getOrDefault("PORT", "8080")
+    );
     private static final int MAX_REQUEST_SIZE = 64 * 1024;
 
     private static final Logger LOGGER =

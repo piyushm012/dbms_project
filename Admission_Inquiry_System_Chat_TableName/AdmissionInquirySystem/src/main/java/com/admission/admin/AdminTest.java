@@ -17,7 +17,7 @@ public class AdminTest {
         AdminDAO adminDAO = new AdminDAO();
 
         String username = "Admin123";
-        String password;
+        String password = "Admin@123";
 
         System.out.println("===== Admin Testing Started =====");
 

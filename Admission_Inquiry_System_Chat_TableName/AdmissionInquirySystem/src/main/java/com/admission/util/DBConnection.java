@@ -14,7 +14,7 @@ public class DBConnection {
 
     // Override these with environment variables on each computer.
     private static final String URL = System.getenv().getOrDefault(
-            "ADMISSION_DB_URL", "jdbc:mysql://localhost:3306/admission_db?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC");
+            "ADMISSION_DB_URL", "jdbc:mysql://localhost:3306/admission_db");
     private static final String USER = System.getenv().getOrDefault("ADMISSION_DB_USER", "root");
     private static final String PASSWORD = System.getenv().getOrDefault("ADMISSION_DB_PASSWORD", "Piyush@1234");
 

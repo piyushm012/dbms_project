@@ -130,7 +130,42 @@ document.querySelector("#togglePassword")
 function login(user) {
  const name = user.name || user.username || user.email || "User";
  const role = user.role || currentRole;
+
+
+
  const isAdmin = String(role).toLowerCase() === "admin";
+
+ // Hide public menu after student login
+ if (String(role).toLowerCase() === "student") {
+  document.querySelector("#publicNav").style.display = "none";
+  document.querySelector("#mobileMenu").style.display = "none";
+ }
+
+
+
+
+
+
+// Hide Login option after Admin login
+ if (isAdmin) {
+  document.querySelectorAll('#publicNav a[href="#login"]').forEach(link => {
+   link.style.display = "none";
+  });
+ }
+
+
+
+// Hide complete public menu after Admin login
+ if (isAdmin) {
+  document.querySelector("#publicNav").style.display = "none";
+  document.querySelector("#mobileMenu").style.display = "none";
+ }
+
+
+
+
+
+
 
  const sideName = document.querySelector("#sideName");
  const sideRole = document.querySelector("#sideRole");
@@ -1384,6 +1419,23 @@ document.querySelector("#logoutBtn")
      if (loginForm) loginForm.reset();
 
      currentRole = "student";
+
+     // Show public menu after logout
+     document.querySelector("#publicNav").style.display = "";
+     document.querySelector("#mobileMenu").style.display = "";
+
+
+
+
+     // Show Login option again after logout
+     document.querySelectorAll('#publicNav a[href="#login"]').forEach(link => {
+      link.style.display = "";
+     });
+
+
+
+
+
 
      const sideNav = document.querySelector("#sideNav");
      if (sideNav) sideNav.innerHTML = "";
